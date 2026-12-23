@@ -130,10 +130,78 @@ footer{text-align:center;padding:25px;color:#8e7d6e;border-top:1px solid #332820
   font-size: 13px;
   margin-top: 20px;
 }
+/* WELCOME SCREEN ❤️ */
+.welcome-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: radial-gradient(ellipse at center, #493326, #171311 75%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 25px;
+  transition: opacity .8s ease, visibility .8s ease;
+}
+
+.welcome-screen.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.welcome-content {
+  max-width: 500px;
+}
+
+.welcome-content h1 {
+  color: #f3e9dc;
+  font-size: clamp(2.8rem, 10vw, 4.5rem);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.welcome-content p {
+  color: #d9c4ae;
+  line-height: 1.8;
+}
+
+.enter-button {
+  margin-top: 25px;
+  padding: 16px 32px;
+  border: 1px solid #c6a17b;
+  border-radius: 40px;
+  background: #8a6047;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+  letter-spacing: 1px;
+}
 
 </style>
 </head>
 <body>
+  <div class="welcome-screen" id="welcomeScreen">
+  <div class="welcome-content">
+    <div class="eyebrow">A little surprise for you ♡</div>
+
+    <h1>Three Months<br>of Us</h1>
+
+    <p>EASTON × CHÉRIE</p>
+
+    <p>
+      A little world filled with our memories,
+      our laughter and our love.
+      I made this just for you, baby. 🤎
+    </p>
+
+    <button class="enter-button" id="enterWebsite">
+      ♡ Tap to enter
+    </button>
+
+    <p style="font-size:12px;">Our song is waiting for you · Icole</p>
+  </div>
+</div>
 <header class="hero">
  <div class="hero-inner wrap">
   <div class="eyebrow">A little celebration of us · 24 September 2026</div>
@@ -339,6 +407,28 @@ playSong.addEventListener("click", async () => {
 ourSong.addEventListener("ended", () => {
     playSong.textContent = "♡ Play our song";
 });
+// WELCOME SCREEN + MUSIC ❤️
+
+// WELCOME SCREEN + MUSIC ❤️
+const welcomeScreen = document.getElementById('welcomeScreen');
+const enterWebsite = document.getElementById('enterWebsite');
+
+enterWebsite.addEventListener('click', async () => {
+    try {
+        ourSong.volume = 0.7;
+        await ourSong.play();
+
+        playSong.textContent = "Ⅱ Pause our song";
+        welcomeScreen.classList.add('hidden');
+
+        heartBurst(window.innerWidth / 2, window.innerHeight / 2, 35);
+
+    } catch (error) {
+        console.error('Audio playback failed:', error);
+        alert('Our song could not start. Please try again ❤️');
+    }
+});
+
 
 </script>
 </body></html>
